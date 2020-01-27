@@ -28,6 +28,10 @@ http://wp-7_digitalpres
 
 # Upgrade WordPress using wp-cli from SSH terminal
 
+Install wp-cli locally and preferably use `sudo` to symlink system-wide `/usr/local/bin/wp` or locally
+[wp-cli.org](https://wp-cli.org/)
+
+
 ```
  4188  2020-01-26 23:03:49 groups wordnerd
  4189  2020-01-26 23:03:59 groups `whoami`
