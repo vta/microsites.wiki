@@ -78,3 +78,43 @@ Install wp-cli locally and preferably use `sudo` to symlink system-wide `/usr/lo
 linuxwebexpert@ThinkPro:/home/wordnerd/copydocs$ 
 ```
 
+# Updating the Server
+To ensure that our server work with the latest WordPress updates, we need to upgrade Ubuntu & PHP to the latest
+ versions.
+```
+sudo apachectl -t -D DUMP_MODULES
+sudo apachectl -t -D DUMP_VHOSTS
+sudo apt-mark hold php7.1*
+sudo apt-mark hold php7.2*
+sudo apt-mark unhold php7.3*
+sudo apt-get dist-upgrade
+sudo update-alternatives php
+sudo update-alternatives --help
+sudo update-alternatives --list php
+dpkg -l | | grep ii | grep php7.1 | tee php_choices.log
+dpkg -l | grep ii | grep php7.1 | tee php_choices.log
+dpkg -l | grep ii | grep php | tee php_choices.log
+sudo dpkg -l | grep ii | grep php | tee php_choices.log
+sudo apt-mark unhold php7.1*
+sudo dpkg -l | grep ii | grep php | tee php_choices.log
+sudo dpkg -l | grep ii | grep php | awk '{print $2}' | tee php_list.log
+lsall
+cd ~/
+sudo dpkg -l | grep ii | grep php | awk '{print $2}' | tee php_list.log
+cat php_list.log
+sudo vim php_list.log
+sudo cat php_list.log | tr '\n' ' '
+sudo apt-get install `cat php_list.log | tr '\n' ' '`
+sudo vim php_list.log
+cat php_list.log
+sudo apt-get install `cat php_list.log | tr '\n' ' '`
+exit
+sudo update-alternatives --list php
+sudo update-alternatives --set php
+sudo update-alternatives --set php /usr/bin/php7.3
+sudo a2disconf php7.1-fpm
+sudo a2enconf php7.3-fpm
+sudo apachectl -t
+sudo service apachectl restart
+sudo service php7.1-fpm stop && sudo service php7.3-fpm start && sudo service apache2  restart
+```
