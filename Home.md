@@ -124,3 +124,48 @@ You can use a helpful check before **AND** after to see if services have been in
 ```
 sudo systemctl --full
 ```
+
+<!-- @todo @jpham93 - there's actually a list, see my notes...
+
+Check the free disk space, devices, and snaps in use
+  816  2020-04-20 15:25:32 df -h
+
+Check the memory and presence of a swap file
+  817  2020-04-20 15:25:35 free -m
+  
+Check the installed packages  
+  818  2020-04-20 15:25:42 sudo dpkg -l
+  
+Check the logs   
+  819  2020-04-20 15:26:53 cd /var/log/
+  820  2020-04-20 15:26:54 lsall
+
+Check the file mount points
+  821  2020-04-20 15:27:17 cat /etc/fstab
+  
+Check for AWS command line tool   
+  822  2020-04-20 15:27:27 aws-cli --help
+  823  2020-04-20 15:27:36 dpkg -l | grep -i aws
+  824  2020-04-20 15:28:36 wall "NOTE: missing aws-cli -- we need this for S3 storage we make use of on Microsites WPMU and OpenProject servers - please add"
+  
+Check the running processes, free memory, processor loads, etc...  
+  825  2020-04-20 15:28:47 top
+  
+Read up on stuff you ought to know...  
+  826  2020-04-20 15:29:03 man update-rc.d
+  827  2020-04-20 15:29:37 man systemctl
+  
+Check all the stuff installed, loaded, exited, or waiting to start or end...  
+  828  2020-04-20 15:30:25 sudo systemctl --full
+  
+Check for /swapfile and it's size...  
+  829  2020-04-20 15:31:03 ls -lasthr / | grep swap
+  830  2020-04-20 15:31:49 wall "NOTE: Missing /swap file - please add according to the proper methods - ask Gordon for help"
+  
+Tell everyone logged in that we are rebooting as required by kernel updates...  
+  831  2020-04-20 15:32:39 wall "Timber - and let's check again - then it's your turn James... - repeat what we did yesterday - sort of... ask me first on Slack"
+  832  2020-04-20 15:32:43 sudo reboot
+  
+Wall reading...  
+  833  2020-04-20 15:37:37 history
+
