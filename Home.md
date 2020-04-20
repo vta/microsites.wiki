@@ -118,3 +118,9 @@ sudo apachectl -t
 sudo service apachectl restart
 sudo service php7.1-fpm stop && sudo service php7.3-fpm start && sudo service apache2  restart
 ```
+
+You can use a helpful check before **AND** after to see if services have been installed and properly loaded. It can
+ be especially helpful to see which version of PHP is running.
+```
+sudo systemctl --full
+```
