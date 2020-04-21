@@ -78,6 +78,24 @@ Install wp-cli locally and preferably use `sudo` to symlink system-wide `/usr/lo
 linuxwebexpert@ThinkPro:/home/wordnerd/copydocs$ 
 ```
 
+More info about updating using `wp` commands...
+
+```css
+ 5943  2020-04-21 02:56:17 scp -i ~/.ssh/vta_slurp_gordon ubuntu@18.144.119.122:~/copycenter_gh.zip .
+ 5948  2020-04-21 02:58:17 wp mu-migration import all copycenter_gh.zip --blog_id=7 --new_url=wp-7_digitalpress
+ 5949  2020-04-21 02:58:44 cd wp-content/plugins/
+ 5950  2020-04-21 02:58:50 cd wp-print-preview
+ 5951  2020-04-21 02:58:52 git status
+ 5953  2020-04-21 02:59:23 git checkout master 
+ 5954  2020-04-21 02:59:28 git pull origin master 
+ 5955  2020-04-21 02:59:33 git fetch
+ 5956  2020-04-21 02:59:36 git branch -a
+ 5958  2020-04-21 02:59:49 cd ../../themes/
+ 5959  2020-04-21 02:59:52 lsall
+ 5960  2020-04-21 02:59:59 git pull origin master 
+ 5961  2020-04-21 03:00:03 lsall
+```
+
 # Updating the Server
 To ensure that our server work with the latest WordPress updates, we need to upgrade Ubuntu & PHP to the latest
  versions.
