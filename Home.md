@@ -2,7 +2,7 @@ Please clone and work on pages using `.git` workflows and request a peer review 
 
 From Jan 17th Slack #jpham_bmarkes_ghackett
 
-```
+```bash
 #$ sudo useradd -s /bin/bash -m wordnerd
 #$ sudo cp microsites.tar.gz /home/wordnerd/ -v
 #$ cd /home/wordnerd
@@ -32,7 +32,7 @@ Install wp-cli locally and preferably use `sudo` to symlink system-wide `/usr/lo
 [wp-cli.org](https://wp-cli.org/)
 
 
-```
+```bash
  4188  2020-01-26 23:03:49 groups wordnerd
  4189  2020-01-26 23:03:59 groups `whoami`
  4190  2020-01-26 23:04:15 lsall microsites
@@ -80,7 +80,23 @@ linuxwebexpert@ThinkPro:/home/wordnerd/copydocs$
 
 More info about updating using `wp` commands...
 
-```css
+On the Server export the project as all in a zip
+```bash
+ 1029  2020-04-21 09:51:04 cd /home/wordnerd/microsites/
+ 1030  2020-04-21 09:51:08 wp plugin list
+ 1031  2020-04-21 09:51:22 wp plugin update --all
+ 1032  2020-04-21 09:51:38 wp plugin deactivate updraftplus
+ 1033  2020-04-21 09:51:57 cat wp-config.php 
+ 1034  2020-04-21 09:52:09 wp theme update --all
+ 1035  2020-04-21 09:52:33 lsall wp-content/themes/
+ 1036  2020-04-21 09:52:45 history
+ 1037  2020-04-21 09:53:47 wp mu-migration export all ~/copycenter_gh.zip --blog_id=7
+
+```
+
+
+On localhost import the exported site and rename the URL
+```bash
  5943  2020-04-21 02:56:17 scp -i ~/.ssh/vta_slurp_gordon ubuntu@18.144.119.122:~/copycenter_gh.zip .
  5948  2020-04-21 02:58:17 wp mu-migration import all copycenter_gh.zip --blog_id=7 --new_url=wp-7_digitalpress
  5949  2020-04-21 02:58:44 cd wp-content/plugins/
@@ -99,7 +115,7 @@ More info about updating using `wp` commands...
 # Updating the Server
 To ensure that our server work with the latest WordPress updates, we need to upgrade Ubuntu & PHP to the latest
  versions.
-```
+```bash
 sudo apachectl -t -D DUMP_MODULES
 sudo apachectl -t -D DUMP_VHOSTS
 sudo apt-mark hold php7.1*
@@ -126,7 +142,6 @@ sudo apt-get install `cat php_list.log | tr '\n' ' '`
 sudo vim php_list.log
 cat php_list.log
 sudo apt-get install `cat php_list.log | tr '\n' ' '`
-exit
 sudo update-alternatives --list php
 sudo update-alternatives --set php
 sudo update-alternatives --set php /usr/bin/php7.3
@@ -138,7 +153,7 @@ sudo service php7.1-fpm stop && sudo service php7.3-fpm start && sudo service ap
 ```
 
 Here is a list of useful system checks. This can come in handy before **AND** after major system updates.
-```
+```bash
 # Check all the stuff installed, loaded, exited, or waiting to start or end...
 sudo systemctl --full      
 
@@ -177,5 +192,4 @@ sudo reboot
 
 # Wall Reading
 history 
-
 ```
